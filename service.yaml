@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: docklab
+spec:
+  selector:
+    app: docklab
+  ports:
+    - port: 80
+      targetPort: 5000

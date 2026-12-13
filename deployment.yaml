@@ -14,6 +14,15 @@ spec:
     spec:
       containers:
         - name: docklab
-          image: ghcr.io/tarunkurapati1404/docklab:v4
+          image: ghcr.io/tarunkurapati1404/docklab:v5
           ports:
             - containerPort: 5000
+          envFrom:
+            - configMapRef:
+                name: docklab-config
+          env:
+            - name: API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: docklab-secret
+                  key: API_KEY
